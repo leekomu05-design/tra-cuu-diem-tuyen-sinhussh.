@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tra cứu kết quả tuyển sinh | USSH - ĐHQG-HCM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f9;color:#18212f}
+.top{height:5px;background:#a6192e}.header{background:#fff;border-bottom:1px solid #e5e7eb}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}.head{min-height:92px;display:flex;align-items:center;gap:16px}
+.logo{width:58px;height:58px;border-radius:50%;border:2px solid #a6192e;display:flex;align-items:center;justify-content:center;color:#a6192e;font-weight:900;font-size:19px}
+.school{font-weight:800;font-size:18px;line-height:1.35;color:#8f1528}.school span{display:block;color:#3e4652;font-size:13px;font-weight:600;margin-top:3px}
+.nav{background:#8f1528;color:#fff}.nav .wrap{display:flex;gap:25px;align-items:center;min-height:45px;font-size:14px;font-weight:700}
+.hero{background:linear-gradient(135deg,#8f1528,#b62a3d);color:white;padding:38px 0}.hero h1{margin:0 0 10px;font-size:28px}.hero p{margin:0;opacity:.9}
+main{padding:26px 0 40px}.card{background:#fff;border-radius:12px;box-shadow:0 4px 18px #17203312;border:1px solid #e7eaf0;padding:24px;margin-bottom:20px}
+.title{font-size:20px;font-weight:800;margin:0 0 20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}input,select{width:100%;padding:13px 12px;border:1px solid #d6dbe3;border-radius:7px;font-size:15px;background:white}
+button{margin-top:19px;width:100%;border:0;border-radius:7px;background:#981a2b;color:#fff;padding:14px;font-weight:800;font-size:15px;cursor:pointer}button:hover{background:#7f1322}
+.result{display:none}.notice{font-size:12px;color:#687386;margin-top:11px}
+.status{background:#f3faf5;border:1px solid #b9e0c5;border-left:5px solid #21894d;padding:16px;border-radius:7px;color:#176d3b}
+.status strong{display:block;font-size:18px;margin-bottom:4px}.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.item{background:#f7f8fa;border-radius:8px;padding:13px}.item small{display:block;color:#6c7482;margin-bottom:5px}.item b{font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:18px}th,td{padding:12px;border-bottom:1px solid #e5e8ed;text-align:left}th{background:#f6f7f9;font-size:13px}.total td{font-weight:800}
+.footer{background:#fff;border-top:1px solid #e4e7eb;padding:22px;text-align:center;color:#747d8b;font-size:12px}.mock{margin-top:6px;font-size:11px;color:#a0a6b0}
+@media(max-width:650px){.head{min-height:80px}.logo{width:48px;height:48px}.school{font-size:15px}.nav .wrap{overflow:auto;white-space:nowrap}.grid,.info{grid-template-columns:1fr}.hero h1{font-size:23px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<header class="header">
+ <div class="wrap head">
+  <div class="logo">USSH</div>
+  <div class="school">TRƯỜNG ĐẠI HỌC KHOA HỌC XÃ HỘI VÀ NHÂN VĂN
+   <span>ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH</span>
+  </div>
+ </div>
+</header>
+<nav class="nav"><div class="wrap"><span>TRANG CHỦ</span><span>TRA CỨU TUYỂN SINH</span><span>THÔNG TIN TUYỂN SINH</span></div></nav>
+
+<section class="hero"><div class="wrap">
+ <h1>Tra cứu kết quả tuyển sinh</h1>
+ <p>Tra cứu thông tin kết quả xét tuyển đại học theo mã hồ sơ.</p>
+</div></section>
+
+<main><div class="wrap">
+ <section class="card">
+  <h2 class="title">Thông tin tra cứu</h2>
+  <div class="grid">
+   <div><label>Số báo danh / Mã hồ sơ</label><input id="code" placeholder="Nhập số báo danh hoặc mã hồ sơ"></div>
+   <div><label>Năm tuyển sinh</label><select id="year"><option>2026</option><option>2025</option><option>2024</option></select></div>
+   <div><label>Phương thức xét tuyển</label><select id="method"><option>Xét điểm thi THPT</option><option>Xét học bạ</option><option>Đánh giá năng lực</option></select></div>
+   <div><label>Đối tượng</label><select><option>Thí sinh tự do</option><option>Học sinh THPT</option></select></div>
+  </div>
+  <button onclick="lookup()">TRA CỨU KẾT QUẢ</button>
+  <div class="notice">Vui lòng kiểm tra chính xác thông tin trước khi tra cứu.</div>
+ </section>
+
+ <section class="card result" id="result">
+  <div class="status"><strong>✓ KẾT QUẢ: ĐẠT</strong>Thí sinh đủ điều kiện trúng tuyển theo dữ liệu được hiển thị.</div>
+  <h2 class="title" style="margin-top:24px">Thông tin thí sinh</h2>
+  <div class="info">
+   <div class="item"><small>Họ và tên</small><b>HUỲNH THỊ TRÚC LINH</b></div>
+   <div class="item"><small>Số báo danh / Mã hồ sơ</small><b id="showCode">TS2026-001</b></div>
+   <div class="item"><small>Ngày sinh</small><b>18/10/2005</b></div>
+   <div class="item"><small>Phương thức</small><b id="showMethod">Xét điểm thi THPT</b></div>
+   <div class="item"><small>Ngành</small><b>Ngôn ngữ Trung Quốc</b></div>
+   <div class="item"><small>Trạng thái</small><b style="color:#1b8249">Đủ điều kiện</b></div>
+  </div>
+  <h2 class="title" style="margin-top:25px">Kết quả điểm</h2>
+  <table>
+   <tr><th>Môn</th><th>Điểm</th></tr>
+   <tr><td>Toán</td><td>8.20</td></tr>
+   <tr><td>Ngữ văn</td><td>8.00</td></tr>
+   <tr><td>Tiếng Anh</td><td>8.40</td></tr>
+   <tr class="total"><td>Tổng điểm</td><td>24.60</td></tr>
+  </table>
+ </section>
+</div></main>
+
+<footer class="footer">
+ © 2026 Trường Đại học Khoa học Xã hội và Nhân văn – ĐHQG-HCM
+ <div class="mock">Giao diện mô phỏng — dữ liệu minh họa, không phải cổng tra cứu chính thức.</div>
+</footer>
+
+<script>
+function lookup(){
+ const c=document.getElementById('code').value.trim();
+ if(!c){alert('Vui lòng nhập số báo danh hoặc mã hồ sơ.');return;}
+ document.getElementById('showCode').textContent=c;
+ document.getElementById('showYear').textContent=document.getElementById('year').value;
+ document.getElementById('showMethod').textContent=document.getElementById('method').value;
+ const r=document.getElementById('result');r.style.display='block';
+ r.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
